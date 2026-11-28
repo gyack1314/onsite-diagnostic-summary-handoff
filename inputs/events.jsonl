@@ -1,0 +1,18 @@
+{"received": 0, "kind": "bind", "source": "edge", "data": {"device": "a", "generation": "g1", "actual": 0}}
+{"received": 1, "kind": "grant", "source": "site", "data": {"id": "permitA", "kind": "repair", "devices": ["a", "b", "c", "d"], "range": [0, 60], "expires": 90}}
+{"received": 2, "kind": "grant", "source": "site", "data": {"id": "permitB", "kind": "routine", "devices": ["a", "b", "c", "d"], "range": [0, 60], "expires": 90}}
+{"received": 12, "kind": "raw", "source": "edge", "data": {"id": "x1", "range": [0, 10], "expires": 35, "devices": ["a", "b"], "generation": "g1", "values": [50, 62]}}
+{"received": 21, "kind": "raw", "source": "edge", "data": {"id": "x2", "range": [10, 20], "expires": 55, "devices": ["c", "d"], "generation": "g1", "values": [43, 49]}}
+{"received": 22, "kind": "request", "source": "vendorA", "data": {"id": "support", "uses": "repair", "granularity": 10, "range": [0, 50], "by": 45}}
+{"received": 23, "kind": "request", "source": "head", "data": {"id": "review", "uses": "routine", "granularity": 20, "range": [0, 50], "by": 70}}
+{"received": 25, "kind": "bind", "source": "edge", "data": {"device": "a", "generation": "g2", "actual": 24}}
+{"received": 28, "kind": "raw", "source": "edge", "data": {"id": "x3", "range": [24, 28], "expires": 64, "devices": ["a", "c", "d"], "generation": "g2", "values": [35, 28, 22]}}
+{"received": 30, "kind": "prepared", "source": "edge", "data": {"request": "support", "part": "summary-1", "raw": ["x1", "x2"], "bytes": 88}}
+{"received": 33, "kind": "received", "source": "vendorA", "data": {"request": "support", "part": "summary-1", "at": 32}}
+{"received": 34, "kind": "handoff", "source": "desk", "data": {"request": "support", "from": "vendorA", "to": "vendorB", "effective": 35}}
+{"received": 36, "kind": "revoke", "source": "site", "data": {"grant": "permitA", "devices": ["a"], "from": 24}}
+{"received": 38, "kind": "request", "source": "vendorB", "data": {"id": "confirm", "uses": "repair", "granularity": 10, "range": [24, 36], "by": 52}}
+{"received": 40, "kind": "disconnect", "source": "edge", "data": {}}
+{"received": 47, "kind": "raw", "source": "edge", "data": {"id": "x4", "range": [19, 23], "expires": 51, "devices": ["a", "c", "d"], "generation": "g1", "values": [51, 44, 48]}}
+{"received": 56, "kind": "sent", "source": "edge", "data": {"request": "review", "part": "summary-2", "offset": 0, "bytes": 55}}
+{"received": 61, "kind": "resume", "source": "edge", "data": {"uploaded": ["summary-1"]}}

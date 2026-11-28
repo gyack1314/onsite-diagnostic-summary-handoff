@@ -1,0 +1,56 @@
+{
+  "nodes": {
+    "a": {
+      "site": "east",
+      "units": "mV"
+    },
+    "b": {
+      "site": "east",
+      "units": "mV"
+    },
+    "c": {
+      "site": "east",
+      "units": "mV"
+    },
+    "d": {
+      "site": "east",
+      "units": "mV"
+    }
+  },
+  "edge": {
+    "calc_slots": 1,
+    "upload_bytes": 145
+  },
+  "policies": {
+    "repair": {
+      "min_devices": 3,
+      "allowed": [
+        "histogram",
+        "score"
+      ]
+    },
+    "routine": {
+      "min_devices": 4,
+      "allowed": [
+        "histogram"
+      ]
+    }
+  },
+  "conversion": {
+    "g1": {
+      "gain": 1
+    },
+    "g2": {
+      "gain": 2
+    }
+  },
+  "vendors": {
+    "repair": [
+      "vendorA",
+      "vendorB"
+    ],
+    "routine": [
+      "head"
+    ]
+  }
+}
