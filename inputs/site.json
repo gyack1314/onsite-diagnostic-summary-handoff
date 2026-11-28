@@ -52,5 +52,27 @@
     "routine": [
       "head"
     ]
+  },
+  "waveform_format": {
+    "sample_every_s": 1,
+    "axes": [
+      "channel"
+    ],
+    "measurement": "合成模拟输入的 mV",
+    "length": "range 的两端差，左闭右开"
+  },
+  "probe_initial": {
+    "a": "g1",
+    "b": "g1",
+    "c": "g1",
+    "d": "g1"
+  },
+  "aggregation": {
+    "calc_seconds_per_bucket": 5,
+    "output_examples": {
+      "histogram_bytes": 88,
+      "score_bytes": 55
+    },
+    "disclosure_scope": "同一用途、同一受领人的已收记录按原范围保留"
   }
 }
